@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electronics Collection | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f7f8f6;
+      color: #263b2e;
+      font-family: Arial, sans-serif;
+    }
+
+    .electronics-page {
+      max-width: 1250px;
+      margin: auto;
+      padding: 30px 5% 60px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #476b42;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .electronics-hero {
+      background: linear-gradient(120deg, #dce9e5, #e9eee2);
+      padding: 55px 40px;
+      border-radius: 20px;
+      margin-bottom: 35px;
+    }
+
+    .electronics-hero span {
+      color: #63805c;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .electronics-hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 15px 0;
+      color: #294b35;
+    }
+
+    .electronics-hero p {
+      max-width: 520px;
+      line-height: 1.7;
+      color: #657268;
+    }
+
+    .electronics-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .electronics-categories button {
+      background: white;
+      color: #355441;
+      border: 1px solid #dce5d8;
+      padding: 11px 19px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .electronics-categories button.active,
+    .electronics-categories button:hover {
+      background: #476b42;
+      color: white;
+    }
+
+    .electronics-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .electronics-toolbar select {
+      padding: 11px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .electronics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .electronics-card {
+      background: white;
+      border: 1px solid #edf0eb;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .electronics-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #00000012;
+    }
+
+    .electronics-product-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .electronics-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      background: #f1f2ed;
+      display: block;
+    }
+
+    .electronics-info {
+      padding: 15px;
+    }
+
+    .electronics-brand {
+      color: #829078;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .electronics-info h3 {
+      color: #294b35;
+      font-size: 16px;
+      margin: 9px 0;
+    }
+
+    .electronics-product-link:hover h3 {
+      color: #63805c;
+    }
+
+    .electronics-description {
+      color: #858585;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .electronics-price {
+      color: #315b3d;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .electronics-price del {
+      color: #999;
+      font-size: 13px;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+
+    .electronics-actions {
+      padding: 0 15px 15px;
+    }
+
+    .electronics-actions button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .electronics-wish {
+      background: #fff0f3;
+      color: #c2185b;
+      border: 1px solid #f3c3d2;
+    }
+
+    .electronics-add {
+      background: #476b42;
+      color: white;
+      border: none;
+    }
+
+    .electronics-add:hover {
+      background: #344f30;
+    }
+
+    .electronics-empty {
+      grid-column: 1 / -1;
+      background: white;
+      text-align: center;
+      padding: 45px 15px;
+      border-radius: 12px;
+      color: #777;
+    }
+
+    @media (max-width: 950px) {
+      .electronics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .electronics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .electronics-card img {
+        height: 185px;
+      }
+
+      .electronics-info {
+        padding: 11px;
+      }
+
+      .electronics-actions {
+        padding: 0 11px 12px;
+      }
+
+      .electronics-hero {
+        padding: 32px 22px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .electronics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .electronics-card img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="electronics-page">
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <section class="electronics-hero">
+      <span>EVERGREEN TECH COLLECTION</span>
+      <h1>Upgrade Your Everyday!</h1>
+      <p>
+        Explore smart gadgets, electronics and everyday technology
+        designed to make life easier and more convenient.
+      </p>
+    </section>
+
+    <section>
+      <h2>Explore Electronics</h2>
+
+      <div class="electronics-categories">
+        <button class="active" data-category="All">All Products</button>
+        <button data-category="Mobiles">Mobiles</button>
+        <button data-category="Laptops">Laptops</button>
+        <button data-category="Audio">Audio</button>
+        <button data-category="Accessories">Accessories</button>
+        <button data-category="Home Appliances">Home Appliances</button>
+      </div>
+
+      <div class="electronics-toolbar">
+        <span id="electronicsCount">Loading products...</span>
+
+        <select id="electronicsSort">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="electronics-grid" id="electronicsGrid">
+        <p>Loading electronics...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    const electronicsGrid = document.getElementById("electronicsGrid");
+    const electronicsSort = document.getElementById("electronicsSort");
+    const electronicsCount = document.getElementById("electronicsCount");
+
+    let allElectronics = [];
+    let selectedCategory = "All";
+
+    function safeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function getElectronicsCategory(product) {
+      const text = (
+        (product.name || "") + " " +
+        (product.subcategory || "") + " " +
+        (product.description || "")
+      ).toLowerCase();
+
+      if (/mobile|phone|smartphone|iphone/.test(text)) {
+        return "Mobiles";
+      }
+
+      if (/laptop|notebook|chromebook/.test(text)) {
+        return "Laptops";
+      }
+
+      if (/headphone|earphone|earbud|speaker|soundbar/.test(text)) {
+        return "Audio";
+      }
+
+      if (/washing machine|refrigerator|fridge|microwave|mixer|air conditioner|vacuum|fan/.test(text)) {
+        return "Home Appliances";
+      }
+
+      return "Accessories";
+    }
+
+    async function loadElectronics() {
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Could not load products");
+        }
+
+        const products = await response.json();
+
+        allElectronics = products.filter(product =>
+          String(product.category || "").trim().toLowerCase() === "electronics"
+        );
+
+        renderElectronics();
+
+      } catch (error) {
+        console.error("Electronics error:", error);
+
+        electronicsGrid.innerHTML =
+          '<p class="electronics-empty">Unable to load products. Please refresh.</p>';
+
+        electronicsCount.textContent = "Products unavailable";
+      }
+    }
+
+    function renderElectronics() {
+      let filtered = [...allElectronics];
+
+      if (selectedCategory !== "All") {
+        filtered = filtered.filter(product =>
+          getElectronicsCategory(product) === selectedCategory
+        );
+      }
+
+      if (electronicsSort.value === "low") {
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (electronicsSort.value === "high") {
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      electronicsCount.textContent = `${filtered.length} products found`;
+
+      if (!filtered.length) {
+        electronicsGrid.innerHTML = `
+          <div class="electronics-empty">
+            <h3>No products found</h3>
+            <p>There are currently no products in this category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      electronicsGrid.innerHTML = filtered.map(product => {
+        const productId = String(product._id);
+        const productUrl = `product.html?id=${encodeURIComponent(productId)}`;
+        const price = Number(product.price) || 0;
+        const oldPrice = Number(product.oldPrice) || 0;
+
+        return `
+          <article class="electronics-card">
+
+            <a class="electronics-product-link" href="${productUrl}">
+              <img
+                src="${safeText(product.image || 'https://placehold.co/500x600?text=Evergreen')}"
+                alt="${safeText(product.name)}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/500x600?text=Evergreen'">
+
+              <div class="electronics-info">
+                <span class="electronics-brand">
+                  ${safeText(product.brand || "Evergreen")}
+                </span>
+
+                <h3>${safeText(product.name || "Electronics Product")}</h3>
+              </div>
+            </a>
+
+            <div class="electronics-info" style="padding-top:0">
+              <p class="electronics-description">
+                ${safeText(product.description || "Explore this product from our electronics collection.")}
+              </p>
+
+              <p class="electronics-price">
+                ₹${price.toLocaleString("en-IN")}
+                ${oldPrice > price
+                  ? `<del>₹${oldPrice.toLocaleString("en-IN")}</del>`
+                  : ""}
+              </p>
+            </div>
+
+            <div class="electronics-actions">
+              <button
+                class="electronics-wish"
+                onclick="toggleWishlist('${safeText(productId)}')">
+                ♡ Add to Wishlist
+              </button>
+
+              <button
+                class="electronics-add"
+                onclick="addToCart('${safeText(productId)}')">
+                Add to Cart
+              </button>
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".electronics-categories button")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          selectedCategory = button.dataset.category;
+
+          document.querySelectorAll(".electronics-categories button")
+            .forEach(item => item.classList.remove("active"));
+
+          button.classList.add("active");
+
+          renderElectronics();
+        });
+      });
+
+    electronicsSort.addEventListener("change", renderElectronics);
+
+    loadElectronics();
+  </script>
+
+</body>
+</html>

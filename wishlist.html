@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evergreen | My Wishlist</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      background: #f7f9f6;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .wishlist-page {
+      max-width: 1200px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .wishlist-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .back-home {
+      color: white;
+      background: #245c3a;
+      padding: 11px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .wishlist-heading {
+      text-align: center;
+      color: #245c3a;
+      margin: 35px 0 8px;
+      font-size: 32px;
+    }
+
+    .wishlist-subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+    }
+
+    .wishlist-count {
+      color: #245c3a;
+      font-weight: bold;
+    }
+
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 24px;
+    }
+
+    .wishlist-card {
+      background: white;
+      border: 1px solid #e5ebe5;
+      border-radius: 14px;
+      padding: 15px;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .wishlist-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px #00000012;
+    }
+
+    .wishlist-image {
+      width: 100%;
+      height: 210px;
+      object-fit: contain;
+      background: #f7faf6;
+      border-radius: 10px;
+    }
+
+    .wishlist-brand {
+      color: #888;
+      font-size: 13px;
+      margin-top: 13px;
+    }
+
+    .wishlist-card h3 {
+      font-size: 17px;
+      min-height: 42px;
+      margin: 7px 0;
+      color: #222;
+    }
+
+    .wishlist-rating {
+      color: #d99b16;
+      font-size: 14px;
+    }
+
+    .wishlist-price {
+      color: #245c3a;
+      font-size: 19px;
+      font-weight: bold;
+      margin: 12px 0 5px;
+    }
+
+    .old-price {
+      color: #999;
+      text-decoration: line-through;
+      font-size: 13px;
+      margin-left: 7px;
+    }
+
+    .wishlist-stock {
+      font-size: 13px;
+      color: #25834a;
+      margin: 9px 0;
+    }
+
+    .wishlist-stock.out {
+      color: #c0392b;
+    }
+
+    .wishlist-card button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 9px;
+      font-weight: bold;
+    }
+
+    .add-button {
+      background: #245c3a;
+      color: white;
+    }
+
+    .remove-button {
+      background: #fff0f0;
+      color: #b52e2e;
+    }
+
+    .wishlist-card button:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+    }
+
+    #emptyWishlist {
+      display: none;
+      text-align: center;
+      background: white;
+      padding: 55px 20px;
+      border-radius: 15px;
+      margin-top: 25px;
+    }
+
+    #emptyWishlist .heart {
+      font-size: 55px;
+      color: #245c3a;
+    }
+
+    #emptyWishlist h2 {
+      color: #245c3a;
+    }
+
+    .shop-button {
+      display: inline-block;
+      margin-top: 15px;
+      background: #245c3a;
+      color: white;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .wishlist-page { padding: 14px; }
+      .wishlist-heading { font-size: 26px; }
+      .wishlist-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .wishlist-card { padding: 10px; }
+      .wishlist-image { height: 145px; }
+      .wishlist-card h3 { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wishlist-page">
+
+    <div class="wishlist-top">
+      <a class="back-home" href="index.html">← Back to Home</a>
+      <span class="wishlist-count" id="wishlistCount">0 Saved Items</span>
+    </div>
+
+    <h1 class="wishlist-heading">My Wishlist ♡</h1>
+    <p class="wishlist-subtitle">Your favourite products, all in one place.</p>
+
+    <div id="emptyWishlist">
+      <div class="heart">♡</div>
+      <h2>Your wishlist is empty!</h2>
+      <p>Save your favourite products and find them here.</p>
+      <a href="index.html" class="shop-button">Continue Shopping</a>
+    </div>
+
+    <div class="wishlist-grid" id="wishlistGrid"></div>
+  </main>
+
+<script>
+  let wishlist = [];
+
+  function money(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN");
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  async function loadWishlist() {
+    try {
+      const response = await fetch("/api/user/wishlist");
+
+      if (response.status === 401) {
+        alert("Please log in to view your wishlist.");
+        window.location.href = "account.html";
+        return;
+      }
+
+      if (!response.ok) throw new Error("Could not load wishlist.");
+
+      wishlist = await response.json();
+      renderWishlist();
+
+    } catch (error) {
+      console.error("Wishlist error:", error);
+      document.getElementById("wishlistGrid").innerHTML =
+        "<p>Could not load wishlist. Please refresh.</p>";
+    }
+  }
+
+  function renderWishlist() {
+    const grid = document.getElementById("wishlistGrid");
+    const empty = document.getElementById("emptyWishlist");
+
+    document.getElementById("wishlistCount").textContent =
+      wishlist.length + (wishlist.length === 1 ? " Saved Item" : " Saved Items");
+
+    empty.style.display = wishlist.length ? "none" : "block";
+
+    grid.innerHTML = wishlist.map(product => {
+      const id = escapeHTML(product._id);
+      const name = escapeHTML(product.name || "Product");
+      const brand = escapeHTML(product.brand || "Evergreen");
+      const image = escapeHTML(product.image || "");
+      const price = Number(product.price || 0);
+      const oldPrice = Number(product.oldPrice || 0);
+      const rating = Number(product.rating || 0);
+      const stock = Number(product.stock || 0);
+
+      return `
+        <article class="wishlist-card">
+          <img
+            class="wishlist-image"
+            src="${image}"
+            alt="${name}"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/f2f2f2/333333?text=Product'"
+          >
+
+          <div class="wishlist-brand">${brand}</div>
+          <h3>${name}</h3>
+
+          <div class="wishlist-rating">
+            ${rating ? "★ " + rating.toFixed(1) + " / 5" : "No rating yet"}
+          </div>
+
+          <div class="wishlist-price">
+            ${money(price)}
+            ${oldPrice > price ? `<span class="old-price">${money(oldPrice)}</span>` : ""}
+          </div>
+
+          <p class="wishlist-stock ${stock <= 0 ? "out" : ""}">
+            ${stock > 0 ? "✓ In Stock" : "Currently Out of Stock"}
+          </p>
+
+          <button class="add-button"
+            onclick="addToCart('${id}')"
+            ${stock <= 0 ? "disabled" : ""}>
+            Add to Cart
+          </button>
+
+          <button class="remove-button"
+            onclick="removeItem('${id}')">
+            ♡ Remove from Wishlist
+          </button>
+        </article>
+      `;
+    }).join("");
+  }
+
+  async function addToCart(productId) {
+    try {
+      const response = await fetch("/api/user/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId })
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "account.html";
+        return;
+      }
+
+      if (!response.ok) {
+        alert(data.message || "Could not add product to cart.");
+        return;
+      }
+
+      alert("Product added to cart!");
+
+    } catch (error) {
+      console.error(error);
+      alert("Something went wrong. Please try again.");
+    }
+  }
+
+  async function removeItem(productId) {
+    try {
+      const response = await fetch(
+        `/api/user/wishlist/${productId}`,
+        { method: "DELETE" }
+      );
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "account.html";
+        return;
+      }
+
+      if (!response.ok) {
+        alert(data.message || "Could not remove product.");
+        return;
+      }
+
+      await loadWishlist();
+
+    } catch (error) {
+      console.error(error);
+      alert("Could not remove product. Please try again.");
+    }
+  }
+
+  loadWishlist();
+</script>
+
+</body>
+</html>

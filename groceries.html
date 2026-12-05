@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Groceries Collection | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f7f8f6;
+      color: #263b2e;
+      font-family: Arial, sans-serif;
+    }
+
+    .grocery-page {
+      max-width: 1250px;
+      margin: auto;
+      padding: 30px 5% 60px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #476b42;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .grocery-hero {
+      background: linear-gradient(120deg, #e2f0d9, #f7edcf);
+      padding: 55px 40px;
+      border-radius: 20px;
+      margin-bottom: 35px;
+    }
+
+    .grocery-hero span {
+      color: #63805c;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .grocery-hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin: 15px 0;
+      color: #294b35;
+    }
+
+    .grocery-hero p {
+      max-width: 520px;
+      line-height: 1.7;
+      color: #657268;
+    }
+
+    .grocery-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0;
+    }
+
+    .grocery-categories button {
+      background: white;
+      color: #355441;
+      border: 1px solid #dce5d8;
+      padding: 11px 19px;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .grocery-categories button.active,
+    .grocery-categories button:hover {
+      background: #476b42;
+      color: white;
+    }
+
+    .grocery-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 25px 0;
+    }
+
+    .grocery-toolbar select {
+      padding: 11px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .grocery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grocery-card {
+      background: white;
+      border: 1px solid #edf0eb;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+
+    .grocery-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #00000012;
+    }
+
+    .grocery-product-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .grocery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f1f2ed;
+      display: block;
+    }
+
+    .grocery-info {
+      padding: 15px;
+    }
+
+    .grocery-category {
+      color: #829078;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .grocery-info h3 {
+      color: #294b35;
+      font-size: 16px;
+      margin: 9px 0;
+    }
+
+    .grocery-product-link:hover h3 {
+      color: #63805c;
+    }
+
+    .grocery-description {
+      color: #858585;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .grocery-price {
+      color: #315b3d;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .grocery-price del {
+      color: #999;
+      font-size: 13px;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+
+    .grocery-actions {
+      padding: 0 15px 15px;
+    }
+
+    .grocery-actions button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .grocery-wish {
+      background: #fff0f3;
+      color: #c2185b;
+      border: 1px solid #f3c3d2;
+    }
+
+    .grocery-add {
+      background: #476b42;
+      color: white;
+      border: none;
+    }
+
+    .grocery-add:hover {
+      background: #344f30;
+    }
+
+    .grocery-empty {
+      grid-column: 1 / -1;
+      background: white;
+      text-align: center;
+      padding: 45px 15px;
+      border-radius: 12px;
+      color: #777;
+    }
+
+    @media (max-width: 950px) {
+      .grocery-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .grocery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+      }
+
+      .grocery-card img {
+        height: 180px;
+      }
+
+      .grocery-info {
+        padding: 11px;
+      }
+
+      .grocery-actions {
+        padding: 0 11px 12px;
+      }
+
+      .grocery-hero {
+        padding: 32px 22px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .grocery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .grocery-card img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="grocery-page">
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <section class="grocery-hero">
+      <span>EVERGREEN DAILY ESSENTIALS</span>
+      <h1>Fresh Choices, Everyday!</h1>
+      <p>
+        Shop your everyday essentials, pantry favourites and fresh
+        grocery products, all in one convenient place.
+      </p>
+    </section>
+
+    <section>
+      <h2>Explore Groceries</h2>
+
+      <div class="grocery-categories">
+        <button class="active" data-category="All">All Products</button>
+        <button data-category="Fruits">Fruits</button>
+        <button data-category="Vegetables">Vegetables</button>
+        <button data-category="Dairy">Dairy</button>
+        <button data-category="Snacks">Snacks</button>
+        <button data-category="Beverages">Beverages</button>
+        <button data-category="Staples">Staples</button>
+      </div>
+
+      <div class="grocery-toolbar">
+        <span id="groceryCount">Loading products...</span>
+
+        <select id="grocerySort">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="grocery-grid" id="groceryGrid">
+        <p>Loading groceries...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    const groceryGrid = document.getElementById("groceryGrid");
+    const grocerySort = document.getElementById("grocerySort");
+    const groceryCount = document.getElementById("groceryCount");
+
+    let allGroceries = [];
+    let selectedGroceryCategory = "All";
+
+    function safeGroceryText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    function getGroceryCategory(product) {
+      const text = (
+        (product.name || "") + " " +
+        (product.subcategory || "") + " " +
+        (product.description || "")
+      ).toLowerCase();
+
+      if (/fruit|apple|banana|mango|orange|grape|berry/.test(text)) {
+        return "Fruits";
+      }
+
+      if (/vegetable|potato|tomato|onion|carrot|spinach|broccoli/.test(text)) {
+        return "Vegetables";
+      }
+
+      if (/milk|cheese|butter|curd|yogurt|paneer|cream|ghee/.test(text)) {
+        return "Dairy";
+      }
+
+      if (/snack|chips|biscuit|cookie|chocolate|namkeen|popcorn/.test(text)) {
+        return "Snacks";
+      }
+
+      if (/juice|coffee|tea|water|drink|beverage|soft drink/.test(text)) {
+        return "Beverages";
+      }
+
+      return "Staples";
+    }
+
+    async function loadGroceries() {
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Could not load products");
+        }
+
+        const products = await response.json();
+
+        allGroceries = products.filter(product =>
+          String(product.category || "").trim().toLowerCase() === "groceries"
+        );
+
+        renderGroceries();
+
+      } catch (error) {
+        console.error("Groceries error:", error);
+
+        groceryGrid.innerHTML =
+          '<p class="grocery-empty">Unable to load products. Please refresh.</p>';
+
+        groceryCount.textContent = "Products unavailable";
+      }
+    }
+
+    function renderGroceries() {
+      let filtered = [...allGroceries];
+
+      if (selectedGroceryCategory !== "All") {
+        filtered = filtered.filter(product =>
+          getGroceryCategory(product) === selectedGroceryCategory
+        );
+      }
+
+      if (grocerySort.value === "low") {
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (grocerySort.value === "high") {
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      groceryCount.textContent = `${filtered.length} products found`;
+
+      if (!filtered.length) {
+        groceryGrid.innerHTML = `
+          <div class="grocery-empty">
+            <h3>No products found</h3>
+            <p>There are currently no products in this category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      groceryGrid.innerHTML = filtered.map(product => {
+        const productId = String(product._id);
+        const productUrl = `product.html?id=${encodeURIComponent(productId)}`;
+        const price = Number(product.price) || 0;
+        const oldPrice = Number(product.oldPrice) || 0;
+
+        return `
+          <article class="grocery-card">
+
+            <a class="grocery-product-link" href="${productUrl}">
+              <img
+                src="${safeGroceryText(product.image || 'https://placehold.co/500x600?text=Evergreen')}"
+                alt="${safeGroceryText(product.name)}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/500x600?text=Evergreen'">
+
+              <div class="grocery-info">
+                <span class="grocery-category">
+                  ${safeGroceryText(getGroceryCategory(product))}
+                </span>
+
+                <h3>${safeGroceryText(product.name || "Grocery Product")}</h3>
+              </div>
+            </a>
+
+            <div class="grocery-info" style="padding-top:0">
+              <p class="grocery-description">
+                ${safeGroceryText(product.description || "An everyday essential from our grocery collection.")}
+              </p>
+
+              <p class="grocery-price">
+                ₹${price.toLocaleString("en-IN")}
+                ${oldPrice > price
+                  ? `<del>₹${oldPrice.toLocaleString("en-IN")}</del>`
+                  : ""}
+              </p>
+            </div>
+
+            <div class="grocery-actions">
+              <button
+                class="grocery-wish"
+                onclick="toggleWishlist('${safeGroceryText(productId)}')">
+                ♡ Add to Wishlist
+              </button>
+
+              <button
+                class="grocery-add"
+                onclick="addToCart('${safeGroceryText(productId)}')">
+                Add to Cart
+              </button>
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".grocery-categories button")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          selectedGroceryCategory = button.dataset.category;
+
+          document.querySelectorAll(".grocery-categories button")
+            .forEach(item => item.classList.remove("active"));
+
+          button.classList.add("active");
+
+          renderGroceries();
+        });
+      });
+
+    grocerySort.addEventListener("change", renderGroceries);
+
+    loadGroceries();
+  </script>
+
+</body>
+</html>

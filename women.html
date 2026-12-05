@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Women's Collection | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .women-page {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px 20px 60px;
+    }
+
+    .women-back {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #476b42;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .women-hero {
+      background: linear-gradient(120deg, #f5e5e8, #e9eee3);
+      border-radius: 18px;
+      padding: 42px 30px;
+      margin-bottom: 28px;
+    }
+
+    .women-hero span {
+      color: #59704e;
+      letter-spacing: 2px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .women-hero h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      margin: 12px 0;
+      color: #293b29;
+    }
+
+    .women-hero p {
+      color: #555;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .women-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px 0 35px;
+    }
+
+    .women-categories button {
+      border: 1px solid #d7dfd2;
+      border-radius: 25px;
+      padding: 10px 18px;
+      background: white;
+      cursor: pointer;
+      color: #34452f;
+    }
+
+    .women-categories button:hover,
+    .women-categories button.active {
+      background: #476b42;
+      color: white;
+    }
+
+    .women-products-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .women-products-heading h2 {
+      margin: 0;
+    }
+
+    .women-products-heading select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .women-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .women-card {
+      border: 1px solid #eee;
+      border-radius: 14px;
+      overflow: hidden;
+      background: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .women-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px #00000012;
+    }
+
+    .women-product-link {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .women-card img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      background: #f4f1ed;
+      cursor: pointer;
+    }
+
+    .women-product-link h3 {
+      font-size: 17px;
+      margin: 8px 0;
+      color: #293b29;
+    }
+
+    .women-product-link:hover h3 {
+      color: #476b42;
+    }
+
+    .women-card-info {
+      padding: 16px;
+    }
+
+    .women-card-info .category {
+      font-size: 12px;
+      color: #73816b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .women-card-info .description {
+      color: #777;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .women-price {
+      font-weight: bold;
+      font-size: 18px;
+      margin: 12px 0;
+    }
+
+    .women-price del {
+      color: #888;
+      font-size: 13px;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+
+    .women-add-button,
+    .women-wishlist-button {
+      display: block;
+      width: 100%;
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 9px;
+    }
+
+    .women-add-button {
+      border: none;
+      background: #476b42;
+      color: white;
+    }
+
+    .women-add-button:hover {
+      background: #344f30;
+    }
+
+    .women-wishlist-button {
+      background: #fff0f3;
+      color: #c2185b;
+      border: 1px solid #f3c3d2;
+    }
+
+    .women-empty {
+      grid-column: 1 / -1;
+      padding: 30px;
+      text-align: center;
+      color: #666;
+    }
+
+    @media (max-width: 750px) {
+      .women-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .women-card img {
+        height: 210px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .women-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .women-card img {
+        height: 280px;
+      }
+
+      .women-hero {
+        padding: 28px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="women-page">
+
+    <a class="women-back" href="index.html">← Back to Home</a>
+
+    <section class="women-hero">
+      <span>EVERGREEN WOMEN'S COLLECTION</span>
+      <h1>Find Your Everyday Style</h1>
+      <p>
+        Explore dresses, tops, denim, handbags, footwear and accessories
+        picked for your everyday wardrobe.
+      </p>
+    </section>
+
+    <div class="women-categories">
+      <button class="active" data-category="All">All Products</button>
+      <button data-category="Dresses">Dresses</button>
+      <button data-category="Tops">Tops</button>
+      <button data-category="Jeans">Jeans</button>
+      <button data-category="Bags">Bags</button>
+      <button data-category="Footwear">Footwear</button>
+      <button data-category="Accessories">Accessories</button>
+    </div>
+
+    <section>
+      <div class="women-products-heading">
+        <h2>Shop Women's Fashion</h2>
+
+        <select id="womenSort" aria-label="Sort products">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="women-grid" id="womenGrid">
+        <p>Loading products...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    const womenGrid = document.getElementById("womenGrid");
+    const womenSort = document.getElementById("womenSort");
+
+    let womenProducts = [];
+    let selectedCategory = "All";
+
+    function safeText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function guessCategory(name) {
+      const text = String(name || "").toLowerCase();
+
+      if (text.includes("dress")) return "Dresses";
+
+      if (
+        text.includes("top") ||
+        text.includes("t-shirt") ||
+        text.includes("shirt")
+      ) return "Tops";
+
+      if (
+        text.includes("jean") ||
+        text.includes("denim")
+      ) return "Jeans";
+
+      if (
+        text.includes("bag") ||
+        text.includes("handbag")
+      ) return "Bags";
+
+      if (
+        text.includes("shoe") ||
+        text.includes("sneaker") ||
+        text.includes("footwear") ||
+        text.includes("heel")
+      ) return "Footwear";
+
+      return "Accessories";
+    }
+
+    async function loadWomenProducts() {
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Could not load store products");
+        }
+
+        const allProducts = await response.json();
+
+        womenProducts = allProducts
+          .filter(product =>
+            String(product.category || "").trim().toLowerCase() === "women"
+          )
+          .map(product => ({
+            ...product,
+            subCategory: guessCategory(product.name)
+          }));
+
+        displayWomenProducts();
+
+      } catch (error) {
+        console.error("Women products error:", error);
+
+        womenGrid.innerHTML =
+          '<p class="women-empty">Products could not be loaded. Please refresh the page.</p>';
+      }
+    }
+
+    function displayWomenProducts() {
+      let items = selectedCategory === "All"
+        ? [...womenProducts]
+        : womenProducts.filter(product =>
+            product.subCategory === selectedCategory
+          );
+
+      if (womenSort.value === "low") {
+        items.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (womenSort.value === "high") {
+        items.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      if (!items.length) {
+        womenGrid.innerHTML =
+          '<p class="women-empty">No products available in this category yet.</p>';
+        return;
+      }
+
+      womenGrid.innerHTML = items.map(product => {
+        const price = Number(product.price) || 0;
+        const oldPrice = Number(product.oldPrice) || 0;
+        const productId = String(product._id);
+        const productUrl = `product.html?id=${encodeURIComponent(productId)}`;
+
+        return `
+          <article class="women-card">
+
+            <a class="women-product-link" href="${productUrl}">
+              <img
+                src="${safeText(product.image || "")}"
+                alt="${safeText(product.name)}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x700/f2eee8/52634a?text=Evergreen+Fashion';"
+              >
+
+              <div class="women-card-info">
+                <span class="category">
+                  ${safeText(product.subCategory)}
+                </span>
+
+                <h3>${safeText(product.name)}</h3>
+              </div>
+            </a>
+
+            <div class="women-card-info" style="padding-top:0">
+
+              <p class="description">
+                ${safeText(product.description || "A lovely addition to your wardrobe.")}
+              </p>
+
+              <p class="women-price">
+                ₹${price.toLocaleString("en-IN")}
+                ${oldPrice > price
+                  ? `<del>₹${oldPrice.toLocaleString("en-IN")}</del>`
+                  : ""}
+              </p>
+
+              <button
+                type="button"
+                class="women-wishlist-button"
+                onclick="toggleWishlist('${safeText(productId)}')"
+              >
+                ♡ Add to Wishlist
+              </button>
+
+              <button
+                type="button"
+                class="women-add-button"
+                onclick="addToCart('${safeText(productId)}')"
+              >
+                Add to Cart
+              </button>
+
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".women-categories button")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          selectedCategory = button.dataset.category;
+
+          document.querySelectorAll(".women-categories button")
+            .forEach(item => item.classList.remove("active"));
+
+          button.classList.add("active");
+
+          displayWomenProducts();
+        });
+      });
+
+    womenSort.addEventListener("change", displayWomenProducts);
+
+    loadWomenProducts();
+  </script>
+
+</body>
+</html>

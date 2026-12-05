@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f6f7f8;
+      color: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    .cart-page {
+      max-width: 1150px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .cart-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .cart-heading h1 {
+      font-size: 30px;
+      margin: 0;
+    }
+
+    .continue-link {
+      color: #287a52;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .cart-items, .summary {
+      background: white;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.05);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 115px 1fr auto;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .cart-item:first-child { padding-top: 0; }
+    .cart-item:last-child { border-bottom: none; }
+
+    .cart-item img {
+      width: 115px;
+      height: 115px;
+      object-fit: contain;
+      background: #f5f6f6;
+      border-radius: 9px;
+      padding: 8px;
+    }
+
+    .item-brand {
+      color: #287a52;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .item-name {
+      font-size: 17px;
+      font-weight: bold;
+      margin: 7px 0;
+    }
+
+    .item-price {
+      font-weight: bold;
+      color: #287a52;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quantity-control button {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #ddd;
+      background: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    .quantity-control span {
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      border: none;
+      background: none;
+      color: #d33;
+      cursor: pointer;
+      margin-top: 10px;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    .item-total {
+      font-weight: bold;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .summary h2 {
+      font-size: 21px;
+      margin: 0 0 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+      color: #555;
+      gap: 10px;
+    }
+
+    .summary-row.total {
+      color: #222;
+      font-size: 20px;
+      font-weight: bold;
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 15px;
+      background: #287a52;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover { background: #1d6240; }
+
+    .empty-cart {
+      text-align: center;
+      padding: 65px 20px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .empty-cart .icon {
+      font-size: 55px;
+      margin-bottom: 15px;
+    }
+
+    .empty-cart h2 { margin-bottom: 10px; }
+
+    .shop-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 22px;
+      background: #287a52;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+    }
+
+    .loading, .error {
+      text-align: center;
+      padding: 60px 15px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .cart-item {
+        grid-template-columns: 85px 1fr;
+        gap: 12px;
+      }
+
+      .cart-item img {
+        width: 85px;
+        height: 100px;
+      }
+
+      .item-total {
+        grid-column: 2;
+        text-align: left;
+      }
+
+      .cart-heading h1 { font-size: 25px; }
+      .cart-items, .summary { padding: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="cart-page">
+
+    <div class="cart-heading">
+      <h1>Shopping Cart</h1>
+      <a href="index.html" class="continue-link">← Continue Shopping</a>
+    </div>
+
+    <div id="cartContainer">
+      <div class="loading">Loading your cart...</div>
+    </div>
+
+  </main>
+
+  <script>
+    let cartItems = [];
+
+    const container = document.getElementById("cartContainer");
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    }
+
+    async function loadCart() {
+      try {
+        const response = await fetch("/api/user/cart", {
+          credentials: "same-origin"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.href = "account.html";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not load cart.");
+        }
+
+        const data = await response.json();
+        cartItems = Array.isArray(data) ? data : (data.cart || []);
+
+        renderCart();
+
+      } catch (error) {
+        console.error(error);
+        container.innerHTML = `
+          <div class="error">
+            Unable to load your cart. Please refresh the page.
+          </div>
+        `;
+      }
+    }
+
+    function renderCart() {
+      cartItems = cartItems.filter(item => item.product);
+
+      if (cartItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-cart">
+            <div class="icon">🛒</div>
+            <h2>Your cart is empty!</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="index.html" class="shop-btn">Start Shopping</a>
+          </div>
+        `;
+        return;
+      }
+
+      let subtotal = 0;
+      let totalQuantity = 0;
+
+      const itemsHTML = cartItems.map(item => {
+        const product = item.product;
+        const quantity = Number(item.quantity) || 1;
+        const price = Number(product.price) || 0;
+        const itemTotal = price * quantity;
+
+        subtotal += itemTotal;
+        totalQuantity += quantity;
+
+        const image = product.image ||
+          "https://placehold.co/300x300?text=Evergreen";
+
+        return `
+          <div class="cart-item">
+
+            <img
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(product.name)}"
+              onerror="this.src='https://placehold.co/300x300?text=Evergreen'"
+            >
+
+            <div>
+              <div class="item-brand">
+                ${escapeHTML(product.brand || "Evergreen")}
+              </div>
+
+              <div class="item-name">
+                ${escapeHTML(product.name)}
+              </div>
+
+              <div class="item-price">
+                ₹${price.toLocaleString("en-IN")}
+              </div>
+
+              <div class="quantity-control">
+                <button onclick="changeQuantity('${escapeHTML(product._id)}', ${quantity - 1})"
+                  ${quantity <= 1 ? "disabled" : ""}>−</button>
+
+                <span>${quantity}</span>
+
+                <button onclick="changeQuantity('${escapeHTML(product._id)}', ${quantity + 1})">+</button>
+              </div>
+
+              <button class="remove-btn"
+                onclick="removeItem('${escapeHTML(product._id)}')">
+                Remove
+              </button>
+            </div>
+
+            <div class="item-total">
+              ₹${itemTotal.toLocaleString("en-IN")}
+            </div>
+
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="cart-layout">
+
+          <section class="cart-items">
+            <h2>Your Items (${totalQuantity})</h2>
+            ${itemsHTML}
+          </section>
+
+          <aside class="summary">
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>₹${subtotal.toLocaleString("en-IN")}</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span style="color:#287a52;">FREE</span>
+            </div>
+
+            <div class="summary-row total">
+              <span>Total</span>
+              <span>₹${subtotal.toLocaleString("en-IN")}</span>
+            </div>
+
+            <button class="checkout-btn" onclick="goToCheckout()">
+              Proceed to Checkout →
+            </button>
+          </aside>
+
+        </div>
+      `;
+    }
+
+    async function changeQuantity(productId, quantity) {
+      if (quantity < 1) return;
+
+      try {
+        const response = await fetch(
+          `/api/user/cart/${encodeURIComponent(productId)}`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ quantity })
+          }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.href = "account.html";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not update quantity.");
+        }
+
+        await loadCart();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function removeItem(productId) {
+      if (!confirm("Are you sure you want to remove this item?")) return;
+
+      try {
+        const response = await fetch(
+          `/api/user/cart/${encodeURIComponent(productId)}`,
+          {
+            method: "DELETE",
+            credentials: "same-origin"
+          }
+        );
+
+        if (response.status === 401 || response.status === 403) {
+          window.location.href = "account.html";
+          return;
+        }
+
+        if (!response.ok) {
+          throw new Error("Could not remove item.");
+        }
+
+        await loadCart();
+
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+   function goToCheckout() {
+  window.location.href = "checkout.html";
+}
+
+    loadCart();
+  </script>
+
+</body>
+</html>

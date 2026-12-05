@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Men's Collection | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #f7f8f4;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #20352b;
+    }
+
+    .men-page {
+      max-width: 1400px;
+      margin: auto;
+      padding: 30px 5%;
+    }
+
+    .men-hero {
+      min-height: 310px;
+      border-radius: 22px;
+      padding: 45px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(110deg, #dce9dc, #f1e9dc);
+      margin-bottom: 35px;
+      overflow: hidden;
+    }
+
+    .men-hero-content {
+      max-width: 520px;
+    }
+
+    .men-hero small {
+      letter-spacing: 3px;
+      color: #56735e;
+      font-weight: bold;
+    }
+
+    .men-hero h1 {
+      font-size: clamp(35px, 5vw, 58px);
+      margin: 15px 0;
+      color: #183c2b;
+    }
+
+    .men-hero p {
+      color: #52675a;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .men-hero a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 25px;
+      background: #244d36;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+    }
+
+    .men-heading {
+      margin: 35px 0 20px;
+    }
+
+    .men-heading h2 {
+      font-size: 28px;
+      margin-bottom: 7px;
+    }
+
+    .men-heading p {
+      color: #78847b;
+    }
+
+    .men-categories {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 5px 0 18px;
+    }
+
+    .men-categories button {
+      border: 1px solid #dce4dc;
+      background: white;
+      color: #355441;
+      padding: 11px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .men-categories button:hover,
+    .men-categories button.active {
+      background: #244d36;
+      color: white;
+      border-color: #244d36;
+    }
+
+    .men-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin: 15px 0 25px;
+      flex-wrap: wrap;
+    }
+
+    .men-toolbar select {
+      padding: 11px 15px;
+      border: 1px solid #dce4dc;
+      border-radius: 8px;
+      background: white;
+      color: #294535;
+      cursor: pointer;
+    }
+
+    #menCount {
+      color: #758078;
+      font-size: 14px;
+    }
+
+    .men-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .men-product-card {
+      background: white;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid #edf0eb;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .men-product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(30, 55, 38, 0.10);
+    }
+
+    .men-product-image {
+      height: 250px;
+      background: #f0f2ed;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .men-product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .men-product-image:hover img {
+      transform: scale(1.04);
+    }
+
+    .men-product-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .men-product-info {
+      padding: 16px;
+    }
+
+    .men-product-info h3 {
+      font-size: 16px;
+      margin: 0 0 9px;
+      color: #263c2e;
+    }
+
+    .men-product-link:hover h3 {
+      color: #476b42;
+    }
+
+    .men-product-price {
+      font-weight: bold;
+      color: #244d36;
+      margin-bottom: 13px;
+    }
+
+    .men-product-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .men-product-actions button {
+      flex: 1;
+      padding: 10px 5px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .men-add-btn {
+      background: #244d36;
+      border: 1px solid #244d36;
+      color: white;
+    }
+
+    .men-wish-btn {
+      background: white;
+      border: 1px solid #dce4dc;
+      color: #244d36;
+    }
+
+    .men-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 55px 15px;
+      background: white;
+      border-radius: 12px;
+      color: #68776c;
+    }
+
+    @media (max-width: 950px) {
+      .men-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .men-page {
+        padding: 18px 4%;
+      }
+
+      .men-hero {
+        padding: 28px;
+        min-height: 250px;
+      }
+
+      .men-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .men-product-image {
+        height: 190px;
+      }
+
+      .men-product-info {
+        padding: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="men-page">
+
+    <section class="men-hero">
+      <div class="men-hero-content">
+        <small>EVERGREEN MEN'S COLLECTION</small>
+        <h1>Style That Speaks.</h1>
+        <p>
+          Discover everyday essentials, modern classics and timeless
+          styles made for every version of you.
+        </p>
+        <a href="#menProducts">Explore Collection</a>
+      </div>
+    </section>
+
+    <section id="menProducts">
+      <div class="men-heading">
+        <h2>Men's Collection</h2>
+        <p>Find your style, your way.</p>
+      </div>
+
+      <div class="men-categories">
+        <button class="active" onclick="filterMen('All')">All Products</button>
+        <button onclick="filterMen('Shirts')">Shirts</button>
+        <button onclick="filterMen('T-Shirts')">T-Shirts</button>
+        <button onclick="filterMen('Jeans')">Jeans</button>
+        <button onclick="filterMen('Trousers')">Trousers</button>
+        <button onclick="filterMen('Shoes')">Shoes</button>
+        <button onclick="filterMen('Accessories')">Accessories</button>
+      </div>
+
+      <div class="men-toolbar">
+        <span id="menCount">Loading products...</span>
+
+        <select id="menSort" onchange="sortMenProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="men-grid" id="menGrid">
+        <div class="men-message">Loading men's collection...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    let allMenProducts = [];
+    let selectedMenCategory = "All";
+
+    function safeMenText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    function guessMenCategory(product) {
+      const text = (
+        (product.name || "") + " " +
+        (product.subcategory || "") + " " +
+        (product.description || "")
+      ).toLowerCase();
+
+      if (text.includes("t-shirt") || text.includes("tshirt") ||
+          text.includes("tee")) return "T-Shirts";
+
+      if (text.includes("shirt")) return "Shirts";
+
+      if (text.includes("jean") || text.includes("denim")) return "Jeans";
+
+      if (text.includes("trouser") || text.includes("pant") ||
+          text.includes("chino")) return "Trousers";
+
+      if (text.includes("shoe") || text.includes("sneaker") ||
+          text.includes("boot") || text.includes("sandal")) return "Shoes";
+
+      return "Accessories";
+    }
+
+    async function loadMenProducts() {
+      const grid = document.getElementById("menGrid");
+
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Could not load products");
+        }
+
+        const products = await response.json();
+
+        allMenProducts = products.filter(product =>
+          String(product.category || "").trim().toLowerCase() === "men"
+        );
+
+        renderMenProducts();
+
+      } catch (error) {
+        console.error("Men's products error:", error);
+        grid.innerHTML = `
+          <div class="men-message">
+            Unable to load products. Please refresh the page.
+          </div>
+        `;
+        document.getElementById("menCount").textContent = "Products unavailable";
+      }
+    }
+
+    function filterMen(category) {
+      selectedMenCategory = category;
+
+      document.querySelectorAll(".men-categories button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.textContent.trim() === category ||
+          (category === "All" && button.textContent.trim() === "All Products")
+        );
+      });
+
+      renderMenProducts();
+    }
+
+    function sortMenProducts() {
+      renderMenProducts();
+    }
+
+    function renderMenProducts() {
+      const grid = document.getElementById("menGrid");
+      const sortValue = document.getElementById("menSort").value;
+
+      let filtered = [...allMenProducts];
+
+      if (selectedMenCategory !== "All") {
+        filtered = filtered.filter(product =>
+          guessMenCategory(product) === selectedMenCategory
+        );
+      }
+
+      if (sortValue === "low") {
+        filtered.sort((a, b) => Number(a.price) - Number(b.price));
+      } else if (sortValue === "high") {
+        filtered.sort((a, b) => Number(b.price) - Number(a.price));
+      }
+
+      document.getElementById("menCount").textContent =
+        `${filtered.length} products found`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="men-message">
+            <h3>No products found</h3>
+            <p>There are currently no products in this category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const productId = String(product._id);
+        const productUrl = `product.html?id=${encodeURIComponent(productId)}`;
+
+        const image = safeMenText(
+          product.image || product.imageUrl ||
+          "https://placehold.co/400x400?text=Evergreen"
+        );
+
+        const name = safeMenText(product.name || "Product");
+        const price = Number(product.price || 0).toLocaleString("en-IN");
+
+        return `
+          <div class="men-product-card">
+
+            <a class="men-product-link" href="${productUrl}">
+              <div class="men-product-image">
+                <img
+                  src="${image}"
+                  alt="${name}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='https://placehold.co/400x400?text=Evergreen'">
+              </div>
+
+              <div class="men-product-info">
+                <h3>${name}</h3>
+              </div>
+            </a>
+
+            <div class="men-product-info" style="padding-top:0">
+              <div class="men-product-price">
+                ₹${price}
+              </div>
+
+              <div class="men-product-actions">
+                <button class="men-add-btn"
+                  onclick="addToCart('${safeMenText(productId)}')">
+                  Add to Cart
+                </button>
+
+                <button class="men-wish-btn"
+                  onclick="toggleWishlist('${safeMenText(productId)}')">
+                  ♡ Wishlist
+                </button>
+              </div>
+            </div>
+
+          </div>
+        `;
+      }).join("");
+    }
+
+    loadMenProducts();
+  </script>
+
+</body>
+</html>

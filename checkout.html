@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f6f7f5;
+      color: #252525;
+      font-family: Arial, sans-serif;
+    }
+
+    .checkout-page {
+      max-width: 1150px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .back-link {
+      color: #287a52;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .page-heading {
+      margin: 25px 0;
+    }
+
+    .page-heading h1 {
+      font-size: 32px;
+      margin: 0 0 8px;
+    }
+
+    .page-heading p {
+      color: #777;
+      margin: 0;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .checkout-card {
+      background: white;
+      border: 1px solid #e9e9e4;
+      border-radius: 13px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 15px rgba(0,0,0,.035);
+    }
+
+    .checkout-card h2 {
+      font-size: 21px;
+      margin: 0 0 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .checkout-card label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .checkout-card input,
+    .checkout-card textarea,
+    .checkout-card select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dcded9;
+      border-radius: 7px;
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      background: white;
+    }
+
+    .checkout-card input:focus,
+    .checkout-card textarea:focus,
+    .checkout-card select:focus {
+      border-color: #287a52;
+      box-shadow: 0 0 0 3px rgba(40,122,82,.08);
+    }
+
+    .checkout-card textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .payment-option {
+      border: 1px solid #dfe6df;
+      background: #f8fbf8;
+      border-radius: 9px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+
+    .payment-option label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .payment-option input {
+      width: auto;
+      accent-color: #287a52;
+    }
+
+    .payment-note {
+      color: #777;
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .order-item img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      background: #f5f6f5;
+      border-radius: 8px;
+      padding: 5px;
+    }
+
+    .order-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .order-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .order-item-quantity {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .order-item-price {
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .checkout-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 17px 0;
+      font-size: 14px;
+    }
+
+    .checkout-row span {
+      color: #666;
+    }
+
+    .checkout-row.total {
+      border-top: 1px solid #eee;
+      padding-top: 18px;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .checkout-row.total span {
+      color: #222;
+    }
+
+    .place-order-button {
+      width: 100%;
+      padding: 15px;
+      color: white;
+      background: #287a52;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: .2s;
+    }
+
+    .place-order-button:hover {
+      background: #1d6240;
+    }
+
+    .place-order-button:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    .secure-note {
+      text-align: center;
+      color: #888;
+      font-size: 12px;
+      margin-top: 14px;
+    }
+
+    #orderMessage {
+      padding: 12px;
+      border-radius: 7px;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-top: 15px;
+      display: none;
+    }
+
+    #orderMessage.success {
+      display: block;
+      color: #17653c;
+      background: #eaf7ef;
+    }
+
+    #orderMessage.error {
+      display: block;
+      color: #b42318;
+      background: #fff0ef;
+    }
+
+    .empty-message,
+    .loading-message {
+      padding: 30px 10px;
+      text-align: center;
+      color: #777;
+    }
+
+    @media (max-width: 750px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout-page {
+        margin: 15px auto;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .checkout-card {
+        padding: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .page-heading h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<main class="checkout-page">
+
+  <a href="cart.html" class="back-link">← Back to Cart</a>
+
+  <div class="page-heading">
+    <h1>Checkout</h1>
+    <p>Complete your delivery details and review your order.</p>
+  </div>
+
+  <form id="checkoutForm">
+
+    <div class="checkout-layout">
+
+      <div>
+
+        <section class="checkout-card">
+          <h2>Delivery Information</h2>
+
+          <div class="form-grid">
+
+            <div class="form-group full">
+              <label for="fullName">Full Name</label>
+              <input id="fullName" name="fullName"
+                required maxlength="100" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input id="email" name="email" type="email"
+                required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input id="phone" name="phone" type="tel"
+                required pattern="[0-9]{10}" maxlength="10"
+                title="Enter a 10-digit phone number"
+                autocomplete="tel">
+            </div>
+
+            <div class="form-group full">
+              <label for="address">Delivery Address</label>
+              <textarea id="address" name="address"
+                required maxlength="500"
+                autocomplete="street-address"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="city">City</label>
+              <input id="city" name="city"
+                required maxlength="100"
+                autocomplete="address-level2">
+            </div>
+
+            <div class="form-group">
+              <label for="pincode">PIN Code</label>
+              <input id="pincode" name="pincode"
+                required pattern="[0-9]{6}" maxlength="6"
+                title="Enter a 6-digit PIN code"
+                autocomplete="postal-code">
+            </div>
+
+          </div>
+        </section>
+
+        <section class="checkout-card">
+          <h2>Payment Method</h2>
+
+          <div class="payment-option">
+            <label>
+              <input type="radio" name="payment" value="cod" checked>
+              <span>Cash on Delivery (Demo)</span>
+            </label>
+            <p class="payment-note">
+              Pay when your order is delivered. No actual payment is processed.
+            </p>
+          </div>
+
+          <div class="payment-option">
+            <label>
+              <input type="radio" name="payment" value="online">
+              <span>Online Payment (Not Enabled)</span>
+            </label>
+            <p class="payment-note">
+              Online payment is currently unavailable.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+      <aside class="checkout-card">
+
+        <h2>Order Summary</h2>
+
+        <div id="orderItems">
+          <div class="loading-message">Loading your order...</div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid #eee;margin:20px 0;">
+
+        <div class="checkout-row">
+          <span>Subtotal</span>
+          <strong id="subtotal">₹0</strong>
+        </div>
+
+        <div class="checkout-row">
+          <span>Delivery Charges</span>
+          <strong style="color:#287a52;">FREE</strong>
+        </div>
+
+        <div class="checkout-row total">
+          <span>Total Amount</span>
+          <strong id="total">₹0</strong>
+        </div>
+
+        <button class="place-order-button" type="submit" disabled>
+          Place Demo Order →
+        </button>
+
+        <p class="secure-note">🔒 Your order details are submitted securely.</p>
+
+        <p id="orderMessage" role="status" aria-live="polite"></p>
+
+      </aside>
+
+    </div>
+
+  </form>
+
+</main>
+
+<script>
+  let cart = [];
+  let isSubmitting = false;
+
+  const form = document.getElementById("checkoutForm");
+  const button = document.querySelector(".place-order-button");
+  const orderMessage = document.getElementById("orderMessage");
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function formatMoney(amount) {
+    return "₹" + Number(amount).toLocaleString("en-IN");
+  }
+
+  function showMessage(message, type) {
+    orderMessage.textContent = message;
+    orderMessage.className = type;
+  }
+
+  async function loadCheckout() {
+    try {
+      const response = await fetch("/api/user/cart", {
+        credentials: "same-origin"
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        alert("Please log in before checkout.");
+        window.location.href = "account.html";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Could not load your cart.");
+      }
+
+      const data = await response.json();
+
+      cart = Array.isArray(data) ? data : (data.cart || []);
+
+      renderOrder();
+
+    } catch (error) {
+      console.error(error);
+
+      document.getElementById("orderItems").textContent =
+        "Unable to load your order. Please refresh the page.";
+
+      button.disabled = true;
+    }
+  }
+
+  function renderOrder() {
+    const orderItems = document.getElementById("orderItems");
+
+    cart = cart.filter(item => item.product);
+
+    if (cart.length === 0) {
+      orderItems.innerHTML = `
+        <div class="empty-message">
+          Your cart is empty.
+          <br>
+          <a href="index.html">Continue shopping</a>
+        </div>
+      `;
+
+      button.disabled = true;
+      updateTotals(0);
+      return;
+    }
+
+    let subtotal = 0;
+
+    orderItems.innerHTML = cart.map(item => {
+      const product = item.product;
+      const quantity = Number(item.quantity) || 1;
+      const price = Number(product.price) || 0;
+      const itemTotal = price * quantity;
+
+      subtotal += itemTotal;
+
+      const image = product.image ||
+        "https://placehold.co/150x150?text=Evergreen";
+
+      return `
+        <div class="order-item">
+
+          <img src="${escapeHTML(image)}"
+               alt="${escapeHTML(product.name)}"
+               onerror="this.src='https://placehold.co/150x150?text=Evergreen'">
+
+          <div class="order-item-info">
+            <div class="order-item-name">
+              ${escapeHTML(product.name)}
+            </div>
+
+            <div class="order-item-quantity">
+              Quantity: ${quantity}
+            </div>
+          </div>
+
+          <div class="order-item-price">
+            ${formatMoney(itemTotal)}
+          </div>
+
+        </div>
+      `;
+    }).join("");
+
+    updateTotals(subtotal);
+    button.disabled = false;
+  }
+
+  function updateTotals(subtotal) {
+    document.getElementById("subtotal").textContent =
+      formatMoney(subtotal);
+
+    document.getElementById("total").textContent =
+      formatMoney(subtotal);
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (isSubmitting) return;
+
+    if (!form.reportValidity()) return;
+
+    if (cart.length === 0) {
+      showMessage("Your cart is empty.", "error");
+      return;
+    }
+
+    const paymentMethod = form.querySelector(
+      'input[name="payment"]:checked'
+    ).value;
+
+    if (paymentMethod !== "cod") {
+      showMessage(
+        "Online payment is not enabled. Please select Cash on Delivery.",
+        "error"
+      );
+      return;
+    }
+
+    const orderData = {
+      fullName: form.fullName.value.trim(),
+      email: form.email.value.trim(),
+      phone: form.phone.value.trim(),
+      address: form.address.value.trim(),
+      city: form.city.value.trim(),
+      pincode: form.pincode.value.trim(),
+      paymentMethod: paymentMethod,
+      items: cart.map(item => ({
+        productId: item.product._id,
+        quantity: item.quantity
+      }))
+    };
+
+    isSubmitting = true;
+    button.disabled = true;
+    button.textContent = "Placing Your Order...";
+    orderMessage.className = "";
+    orderMessage.textContent = "";
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify(orderData)
+      });
+
+      const result = await response.json();
+
+      if (response.status === 401 || response.status === 403) {
+        alert("Please log in before placing an order.");
+        window.location.href = "account.html";
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error(result.message || "Could not place your order.");
+      }
+
+      const orderId = result.orderId || "Confirmed";
+      const orderTotal = result.total != null
+        ? formatMoney(result.total)
+        : document.getElementById("total").textContent;
+
+      showMessage(
+        `✓ Order placed successfully! Order ID: ${orderId}. Total: ${orderTotal}.`,
+        "success"
+      );
+
+      form.reset();
+
+      // Refresh cart from the server after successful order placement.
+      await loadCheckout();
+
+    } catch (error) {
+      console.error(error);
+      showMessage(error.message, "error");
+
+    } finally {
+      isSubmitting = false;
+      button.textContent = "Place Demo Order →";
+
+      if (cart.length > 0) {
+        button.disabled = false;
+      }
+    }
+  });
+
+  loadCheckout();
+</script>
+
+</body>
+</html>
