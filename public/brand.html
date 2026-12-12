@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Collection | Evergreen</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .brand-page {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .brand-hero {
+      background: linear-gradient(120deg, #173c32, #527d68);
+      color: white;
+      padding: 45px 30px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand-hero h1 {
+      font-size: 36px;
+      margin: 10px 0;
+    }
+
+    .brand-hero p {
+      margin-bottom: 20px;
+    }
+
+    .back-home {
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      border: 1px solid white;
+      padding: 10px 18px;
+      border-radius: 7px;
+    }
+
+    .brand-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .brand-sort {
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+    }
+
+    .brand-product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .brand-product-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      transition: 0.25s;
+    }
+
+    .brand-product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    }
+
+    .brand-product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f3f3f3;
+    }
+
+    .brand-product-info {
+      padding: 15px;
+    }
+
+    .brand-product-info h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .brand-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #214d3b;
+      margin: 10px 0;
+    }
+
+    .brand-old-price {
+      color: #888;
+      font-size: 13px;
+      text-decoration: line-through;
+      margin-left: 7px;
+    }
+
+    .brand-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .brand-actions button {
+      flex: 1;
+      padding: 10px 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .brand-cart {
+      background: #214d3b;
+      color: white;
+    }
+
+    .brand-wishlist {
+      background: #f0f3f0;
+      color: #214d3b;
+    }
+
+    .brand-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 45px 15px;
+      color: #666;
+    }
+
+    @media (max-width: 900px) {
+      .brand-product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .brand-product-card img {
+        height: 160px;
+      }
+
+      .brand-hero h1 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand-product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="brand-page">
+
+    <section class="brand-hero">
+      <a href="index.html" class="back-home">← Back to Home</a>
+      <h1 id="brandTitle">Brand Collection</h1>
+      <p>Explore products from your favourite brands at Evergreen.</p>
+    </section>
+
+    <div class="brand-heading">
+      <div>
+        <h2 id="collectionHeading">Explore Products</h2>
+        <p id="productCount">Loading products...</p>
+      </div>
+
+      <select id="brandSort" class="brand-sort">
+        <option value="default">Sort By</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <section class="brand-product-grid" id="brandProductGrid">
+      <div class="brand-message">Loading products...</div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedBrand = params.get("brand") || "";
+
+    const brandTitle = document.getElementById("brandTitle");
+    const collectionHeading = document.getElementById("collectionHeading");
+    const productCount = document.getElementById("productCount");
+    const brandGrid = document.getElementById("brandProductGrid");
+    const brandSort = document.getElementById("brandSort");
+
+    let brandProducts = [];
+
+    brandTitle.textContent = selectedBrand
+      ? selectedBrand + " Collection"
+      : "Brand Collection";
+
+    collectionHeading.textContent = selectedBrand
+      ? selectedBrand + " Products"
+      : "Explore Products";
+
+    async function loadBrandProducts() {
+      try {
+        if (!selectedBrand) {
+          throw new Error("No brand selected");
+        }
+
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Unable to fetch products");
+        }
+
+        const products = await response.json();
+
+        brandProducts = products.filter(product =>
+          (product.brand || "").trim().toLowerCase() ===
+          selectedBrand.trim().toLowerCase()
+        );
+
+        renderBrandProducts();
+
+      } catch (error) {
+        console.error(error);
+
+        brandGrid.innerHTML = `
+          <div class="brand-message">
+            <h3>Unable to load products</h3>
+            <p>Please check your server or brand selection.</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderBrandProducts() {
+      let products = [...brandProducts];
+
+      if (brandSort.value === "low") {
+        products.sort((a, b) => a.price - b.price);
+      } else if (brandSort.value === "high") {
+        products.sort((a, b) => b.price - a.price);
+      }
+
+      productCount.textContent =
+        products.length + " products available";
+
+      if (!products.length) {
+        brandGrid.innerHTML = `
+          <div class="brand-message">
+            <h3>No products found for ${selectedBrand}</h3>
+            <p>Try adding products with this brand name in MongoDB.</p>
+          </div>
+        `;
+        return;
+      }
+
+      brandGrid.innerHTML = products.map(product => {
+        const image = product.image || product.imageUrl ||
+          "https://placehold.co/400x400?text=Product";
+
+        return `
+          <div class="brand-product-card">
+            <img src="${image}" alt="${product.name}"
+              onerror="this.src='https://placehold.co/400x400?text=Product'">
+
+            <div class="brand-product-info">
+              <h3>${product.name}</h3>
+
+              <div class="brand-price">
+                ₹${Number(product.price).toLocaleString("en-IN")}
+                ${product.oldPrice > 0
+                  ? `<span class="brand-old-price">₹${Number(product.oldPrice).toLocaleString("en-IN")}</span>`
+                  : ""}
+              </div>
+
+              <div class="brand-actions">
+                <button class="brand-cart"
+                  onclick="addToCart('${product._id}')">
+                  Add to Cart
+                </button>
+
+                <button class="brand-wishlist"
+                  onclick="toggleWishlist('${product._id}')">
+                  ♡
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    brandSort.addEventListener("change", renderBrandProducts);
+
+    loadBrandProducts();
+  </script>
+
+</body>
+</html>

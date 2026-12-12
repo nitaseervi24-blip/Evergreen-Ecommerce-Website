@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Collection | Evergreen</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .winter-page {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 20px;
+    }
+
+    .winter-hero {
+      background: linear-gradient(120deg, #173c32, #527d68);
+      color: white;
+      padding: 55px 35px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+    }
+
+    .winter-hero h1 {
+      font-size: 38px;
+      margin: 0 0 12px;
+    }
+
+    .winter-hero p {
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .winter-hero a {
+      display: inline-block;
+      background: white;
+      color: #173c32;
+      padding: 12px 23px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .winter-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 30px 0 20px;
+    }
+
+    .winter-filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .winter-filters button {
+      padding: 10px 17px;
+      border: 1px solid #d5ddd7;
+      background: white;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    .winter-filters button.active {
+      background: #214d3b;
+      color: white;
+      border-color: #214d3b;
+    }
+
+    .winter-sort {
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+      background: white;
+    }
+
+    .winter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .winter-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      transition: 0.25s;
+    }
+
+    .winter-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.09);
+    }
+
+    .winter-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #f3f3f3;
+    }
+
+    .winter-card-content {
+      padding: 15px;
+    }
+
+    .winter-card h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .winter-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #214d3b;
+      margin: 10px 0;
+    }
+
+    .winter-old-price {
+      font-size: 13px;
+      color: #888;
+      text-decoration: line-through;
+      margin-left: 7px;
+    }
+
+    .winter-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .winter-actions button {
+      flex: 1;
+      padding: 10px 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .winter-cart {
+      background: #214d3b;
+      color: white;
+    }
+
+    .winter-wishlist {
+      background: #f0f3f0;
+      color: #214d3b;
+    }
+
+    .winter-message {
+      text-align: center;
+      padding: 45px 15px;
+      color: #666;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 900px) {
+      .winter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .winter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .winter-card img {
+        height: 160px;
+      }
+
+      .winter-hero h1 {
+        font-size: 28px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .winter-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="winter-page">
+
+    <section class="winter-hero">
+      <h1>Winter Collection ❄️</h1>
+      <p>Stay warm, comfortable and stylish with our winter essentials.</p>
+      <a href="#winterGrid">Explore Collection</a>
+    </section>
+
+    <div class="winter-heading">
+      <div>
+        <h2>Explore Winter Wear</h2>
+        <p>Discover your winter favourites.</p>
+      </div>
+
+      <select class="winter-sort" id="winterSort">
+        <option value="default">Sort By</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="winter-filters">
+      <button class="active" data-filter="all">All Products</button>
+      <button data-filter="jackets">Jackets</button>
+      <button data-filter="sweaters">Sweaters</button>
+      <button data-filter="hoodies">Hoodies</button>
+      <button data-filter="coats">Coats</button>
+      <button data-filter="thermals">Thermals</button>
+      <button data-filter="accessories">Winter Accessories</button>
+    </div>
+
+    <section class="winter-grid" id="winterGrid">
+      <div class="winter-message">Loading winter collection...</div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    let allWinterProducts = [];
+    let activeWinterFilter = "all";
+
+    const winterGrid = document.getElementById("winterGrid");
+    const winterSort = document.getElementById("winterSort");
+
+    function getWinterType(product) {
+      const text = (
+        (product.subcategory || "") + " " +
+        (product.name || "") + " " +
+        (product.description || "")
+      ).toLowerCase();
+
+      if (text.includes("jacket")) return "jackets";
+      if (text.includes("sweater")) return "sweaters";
+      if (text.includes("hoodie")) return "hoodies";
+      if (text.includes("coat")) return "coats";
+      if (text.includes("thermal")) return "thermals";
+
+      return "accessories";
+    }
+
+    function renderWinterProducts() {
+      let products = [...allWinterProducts];
+
+      if (activeWinterFilter !== "all") {
+        products = products.filter(
+          product => getWinterType(product) === activeWinterFilter
+        );
+      }
+
+      if (winterSort.value === "low") {
+        products.sort((a, b) => a.price - b.price);
+      } else if (winterSort.value === "high") {
+        products.sort((a, b) => b.price - a.price);
+      }
+
+      if (!products.length) {
+        winterGrid.innerHTML = `
+          <div class="winter-message">
+            <h3>No products found</h3>
+            <p>Try another category or add winter products in your collection.</p>
+          </div>
+        `;
+        return;
+      }
+
+      winterGrid.innerHTML = products.map(product => {
+        const image = product.image || product.imageUrl ||
+          "https://placehold.co/400x400?text=Winter+Product";
+
+        return `
+          <div class="winter-card">
+            <img src="${image}" alt="${product.name}"
+                 onerror="this.src='https://placehold.co/400x400?text=Product'">
+
+            <div class="winter-card-content">
+              <h3>${product.name}</h3>
+
+              <div class="winter-price">
+                ₹${Number(product.price).toLocaleString("en-IN")}
+                ${product.oldPrice > 0
+                  ? `<span class="winter-old-price">₹${Number(product.oldPrice).toLocaleString("en-IN")}</span>`
+                  : ""}
+              </div>
+
+              <div class="winter-actions">
+                <button class="winter-cart"
+                  onclick="addToCart('${product._id}')">
+                  Add to Cart
+                </button>
+
+                <button class="winter-wishlist"
+                  onclick="toggleWishlist('${product._id}')">
+                  ♡
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".winter-filters button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".winter-filters button")
+          .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+        activeWinterFilter = button.dataset.filter;
+
+        renderWinterProducts();
+      });
+    });
+
+    winterSort.addEventListener("change", renderWinterProducts);
+
+    async function loadWinterProducts() {
+      try {
+        const response = await fetch("/api/products");
+
+        if (!response.ok) {
+          throw new Error("Could not fetch products");
+        }
+
+        const products = await response.json();
+
+        allWinterProducts = products.filter(product =>
+          product.subcategory?.toLowerCase().trim() === "winter"
+        );
+
+        renderWinterProducts();
+
+      } catch (error) {
+        console.error("Winter products error:", error);
+
+        winterGrid.innerHTML = `
+          <div class="winter-message">
+            <h3>Unable to load products</h3>
+            <p>Please check your server and try again.</p>
+          </div>
+        `;
+      }
+    }
+
+    loadWinterProducts();
+  </script>
+
+</body>
+</html>

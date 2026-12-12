@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evergreen | Admin Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7f4;
+      color: #24352b;
+    }
+
+    header {
+      background: #123e2c;
+      color: white;
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 23px;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1250px;
+      margin: 35px auto;
+    }
+
+    .heading {
+      margin-bottom: 25px;
+    }
+
+    .heading h2 {
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+
+    .heading p {
+      color: #718078;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #00000008;
+    }
+
+    .stat-card p {
+      color: #718078;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card h3 {
+      font-size: 27px;
+      color: #17613f;
+    }
+
+    .orders-panel {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #00000008;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    button, select {
+      padding: 10px 13px;
+      border-radius: 7px;
+      border: 1px solid #dce5de;
+      background: white;
+      cursor: pointer;
+    }
+
+    button {
+      background: #17613f;
+      color: white;
+      border: none;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #104b30;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 850px;
+    }
+
+    th, td {
+      padding: 15px 12px;
+      border-bottom: 1px solid #edf0ed;
+      text-align: left;
+      font-size: 13px;
+      vertical-align: top;
+    }
+
+    th {
+      color: #718078;
+      font-weight: 600;
+      background: #f8faf8;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: #edf5ef;
+      color: #17613f;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cashback {
+      color: #17613f;
+      font-weight: 700;
+    }
+
+    .customer-details {
+      line-height: 1.7;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px;
+      color: #718078;
+    }
+
+    #message {
+      margin: 15px 0;
+      font-size: 14px;
+    }
+
+    @media(max-width: 750px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .heading h2 {
+        font-size: 23px;
+      }
+    }
+
+    @media(max-width: 420px) {
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card h3 {
+        font-size: 22px;
+      }
+
+      .orders-panel {
+        padding: 14px;
+      }
+    }
+
+.order-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.filter-btn {
+  padding: 9px 16px;
+  border: 1px solid #d5e3d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #245b3c;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #17613f;
+  color: #fff;
+  border-color: #17613f;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Evergreen Admin</h1>
+  <a href="index.html">← Back to Store</a>
+</header>
+
+<main class="container">
+
+  <section class="heading">
+    <h2>Dashboard Overview</h2>
+    <p>Manage customer orders and delivery updates.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <p>Total Orders</p>
+      <h3 id="totalOrders">0</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Placed</p>
+      <h3 id="placedOrders">0</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Shipped</p>
+      <h3 id="shippedOrders">0</h3>
+    </div>
+
+    <div class="stat-card">
+      <p>Delivered</p>
+      <h3 id="deliveredOrders">0</h3>
+    </div>
+  </section>
+
+  <section class="orders-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Customer Orders</h2>
+        <p style="color:#718078;font-size:13px;margin-top:5px">
+          Review and update order status.
+        </p>
+      </div>
+
+      <button onclick="loadOrders()">Refresh Orders</button>
+    </div>
+
+    
+
+    <div class="order-filters">
+      <button class="filter-btn active" onclick="filterOrders('All', this)">All Orders</button>
+      <button class="filter-btn" onclick="filterOrders('Placed', this)">Placed</button>
+      <button class="filter-btn" onclick="filterOrders('Processing', this)">Processing</button>
+      <button class="filter-btn" onclick="filterOrders('Shipped', this)">Shipped</button>
+      <button class="filter-btn" onclick="filterOrders('Delivered', this)">Delivered</button>
+      <button class="filter-btn" onclick="filterOrders('Cancelled', this)">Cancelled</button>
+    </div>
+
+    
+
+
+    <div id="message"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Products</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Cashback</th>
+            <th>Update Status</th>
+          </tr>
+        </thead>
+
+        <tbody id="ordersBody">
+          <tr>
+            <td colspan="7" class="empty">Loading orders...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  let orders = [];
+
+let activeStatusFilter = "All";
+
+function filterOrders(status, button) {
+  activeStatusFilter = status;
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  renderOrders();
+}
+
+
+  const transitions = {
+    Placed: ["Processing", "Cancelled"],
+    Processing: ["Shipped", "Cancelled"],
+    Shipped: ["Delivered"],
+    Delivered: [],
+    Cancelled: []
+  };
+
+  function money(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN");
+  }
+
+  function showMessage(message, isError = false) {
+    const element = document.getElementById("message");
+    element.textContent = message;
+    element.style.color = isError ? "#c0392b" : "#17613f";
+  }
+
+  async function checkAdmin() {
+    try {
+      const response = await fetch("/api/auth/me", {
+        credentials: "same-origin"
+      });
+
+      if (!response.ok) {
+        location.href = "account.html";
+        return false;
+      }
+
+      const data = await response.json();
+
+      if (data.user.role !== "admin") {
+        document.body.innerHTML =
+          "<h2 style='text-align:center;margin-top:100px'>Access denied. Admin account required.</h2>";
+        return false;
+      }
+
+      return true;
+
+    } catch (error) {
+      showMessage("Could not verify your account.", true);
+      return false;
+    }
+  }
+
+  async function loadOrders() {
+    try {
+      showMessage("Loading orders...");
+
+      const response = await fetch("/api/orders/admin/all", {
+        credentials: "same-origin"
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Could not load orders.");
+      }
+
+      orders = data;
+      renderOrders();
+      showMessage("Orders updated successfully.");
+
+    } catch (error) {
+      showMessage(error.message, true);
+    }
+  }
+
+  function renderOrders() {
+    document.getElementById("totalOrders").textContent = orders.length;
+
+    document.getElementById("placedOrders").textContent =
+      orders.filter(o => o.status === "Placed").length;
+
+    document.getElementById("shippedOrders").textContent =
+      orders.filter(o => o.status === "Shipped").length;
+
+    document.getElementById("deliveredOrders").textContent =
+      orders.filter(o => o.status === "Delivered").length;
+
+    const body = document.getElementById("ordersBody");
+
+    if (!orders.length) {
+      body.innerHTML =
+        '<tr><td colspan="7" class="empty">No orders found yet.</td></tr>';
+      return;
+    }
+
+    const visibleOrders = activeStatusFilter === "All"
+  ? orders
+  : orders.filter(order => order.status === activeStatusFilter);
+
+body.innerHTML = visibleOrders.map(order => {
+      const customer = order.customer || {};
+
+      const products = (order.items || [])
+        .map(item =>
+          `${escapeHTML(item.name)} × ${Number(item.quantity)}`
+        )
+        .join("<br>");
+
+      const options = (transitions[order.status] || [])
+        .map(status =>
+          `<option value="${status}">${status}</option>`
+        ).join("");
+
+      const updateControl = options
+        ? `<select id="status-${order._id}">
+             ${options}
+           </select>
+           <button onclick="updateStatus('${order._id}')">
+             Update
+           </button>`
+        : "—";
+
+      return `
+        <tr>
+          <td>#${escapeHTML(order._id.slice(-8))}</td>
+
+          <td class="customer-details">
+            <strong>${escapeHTML(customer.fullName || "Customer")}</strong><br>
+            ${escapeHTML(customer.email || "")}<br>
+            ${escapeHTML(customer.phone || "")}<br>
+            ${escapeHTML(customer.address || "")},
+            ${escapeHTML(customer.city || "")}
+          </td>
+
+          <td>${products}</td>
+
+          <td>${money(order.total)}</td>
+
+          <td><span class="status">${escapeHTML(order.status)}</span></td>
+
+          <td class="cashback">
+            ${order.cashbackCredited
+              ? money(order.cashbackAmount)
+              : "Pending"}
+          </td>
+
+          <td>${updateControl}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+  async function updateStatus(orderId) {
+    const select = document.getElementById("status-" + orderId);
+
+    if (!select || !select.value) return;
+
+    const status = select.value;
+
+    if (status === "Delivered") {
+      const confirmed = confirm(
+        "Confirm this order has been delivered? 5% cashback will be credited."
+      );
+
+      if (!confirmed) return;
+    }
+
+    try {
+      const response = await fetch(
+        `/api/orders/admin/${orderId}/status`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({ status })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Status update failed.");
+      }
+
+      showMessage(data.message);
+      await loadOrders();
+
+    } catch (error) {
+      showMessage(error.message, true);
+    }
+  }
+
+  async function initializeDashboard() {
+    const allowed = await checkAdmin();
+
+    if (allowed) {
+      await loadOrders();
+    }
+  }
+
+  initializeDashboard();
+</script>
+
+</body>
+</html>

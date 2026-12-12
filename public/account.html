@@ -1,0 +1,1018 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Account | Evergreen</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7f2;
+      color: #263b2a;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #244c35;
+      color: white;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h1 {
+      font-size: 27px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #c9dfb9;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 900px;
+      margin: 45px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    }
+
+    h2 {
+      color: #244c35;
+    }
+
+    .auth-heading {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .description {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #777;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 17px 0 8px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d9ded8;
+      border-radius: 7px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #244c35;
+      box-shadow: 0 0 0 3px rgba(36,76,53,0.09);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 14px;
+      background: #244c35;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #183b27;
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .switch {
+      text-align: center;
+      margin-top: 22px;
+      color: #244c35;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .switch:hover {
+      text-decoration: underline;
+    }
+
+    #message {
+      margin-top: 17px;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .profile-heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .profile-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #e9f0e8;
+      color: #244c35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 15px;
+    }
+
+    #profileDetails {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    #orderHistory {
+      margin-top: 30px;
+    }
+
+    .orders-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid #e5e9e3;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .orders-heading h2 {
+      font-size: 23px;
+    }
+
+    .order-count {
+      color: #777;
+      font-size: 13px;
+    }
+
+    .order-card {
+      border: 1px solid #e3e8e0;
+      border-radius: 13px;
+      padding: 20px;
+      margin-bottom: 22px;
+      background: #fff;
+      overflow-wrap: anywhere;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #edf0eb;
+    }
+
+    .order-id {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+
+    .order-date {
+      font-size: 13px;
+      color: #777;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 20px;
+      background: #e9f2e8;
+      color: #244c35;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .status-badge.cancelled {
+      background: #fdeaea;
+      color: #a83232;
+    }
+
+    .order-section-title {
+      font-size: 15px;
+      margin: 18px 0 12px;
+      color: #244c35;
+    }
+
+    .order-product {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f1ee;
+    }
+
+    .order-product:last-child {
+      border-bottom: none;
+    }
+
+    .order-product img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      background: #f5f7f2;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-info h4 {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    .product-info p {
+      font-size: 12px;
+      color: #777;
+      margin: 4px 0;
+    }
+
+    .product-line-total {
+      font-weight: bold;
+      font-size: 13px;
+      color: #244c35;
+      white-space: nowrap;
+    }
+
+    .order-tracking {
+      margin: 24px 0 20px;
+      padding: 17px;
+      background: #f8faf6;
+      border-radius: 10px;
+    }
+
+    .tracking-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #244c35;
+    }
+
+    .tracking-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      gap: 5px;
+    }
+
+    .tracking-steps::before {
+      content: "";
+      position: absolute;
+      height: 3px;
+      background: #dce4d9;
+      left: 10%;
+      right: 10%;
+      top: 10px;
+    }
+
+    .tracking-step {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      flex: 1;
+      font-size: 11px;
+      color: #999;
+    }
+
+    .step-circle {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #dce4d9;
+      margin: 0 auto 8px;
+      border: 3px solid #f8faf6;
+    }
+
+    .tracking-step.completed {
+      color: #244c35;
+      font-weight: bold;
+    }
+
+    .tracking-step.completed .step-circle {
+      background: #347b4d;
+    }
+
+    .order-info {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .info-box {
+      background: #f7f9f5;
+      padding: 13px;
+      border-radius: 8px;
+    }
+
+    .info-box small {
+      display: block;
+      color: #888;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .info-box strong {
+      font-size: 13px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #e8ece5;
+      margin-top: 18px;
+      padding-top: 17px;
+      font-weight: bold;
+    }
+
+    .order-total strong {
+      color: #244c35;
+      font-size: 21px;
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 40px 15px;
+      background: #f8faf6;
+      border-radius: 12px;
+    }
+
+    .empty-orders .empty-icon {
+      font-size: 45px;
+      margin-bottom: 12px;
+    }
+
+    .empty-orders h3 {
+      color: #244c35;
+      margin-bottom: 8px;
+    }
+
+    .empty-orders p {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .shop-button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 20px;
+      background: #244c35;
+      color: white;
+      text-decoration: none;
+      border-radius: 7px;
+      font-size: 14px;
+    }
+
+    .logout-button {
+      background: #fff;
+      color: #a33;
+      border: 1px solid #d8baba;
+    }
+
+    .logout-button:hover {
+      background: #fff1f1;
+      color: #922;
+    }
+
+    .back {
+      display: block;
+      margin-top: 25px;
+      text-align: center;
+      color: #244c35;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      font-size: 13px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .container {
+        margin: 25px auto;
+        padding: 23px 16px;
+      }
+
+      .order-card {
+        padding: 14px;
+      }
+
+      .order-info {
+        grid-template-columns: 1fr;
+      }
+
+      .order-product img {
+        width: 58px;
+        height: 58px;
+      }
+
+      .product-line-total {
+        font-size: 12px;
+      }
+
+      .tracking-step {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Evergreen</h1>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="cart.html">Cart</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="account.html">My Account</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- LOGIN AND REGISTER -->
+
+    <section id="authSection">
+
+      <h2 class="auth-heading" id="formTitle">Create Account</h2>
+
+      <p class="description" id="formDescription">
+        Register to enjoy shopping with Evergreen.
+      </p>
+
+      <form id="accountForm">
+
+        <div id="nameField">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter your password"
+          required
+          minlength="8"
+        >
+
+        <button type="submit" id="submitButton">Register</button>
+
+      </form>
+
+      <div class="switch" id="switchMode">
+        Already have an account? Login
+      </div>
+
+      <p id="message" role="status" aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- PROFILE AND ORDERS -->
+
+    <section id="profileSection" class="hidden">
+
+      <div class="profile-heading">
+        <div class="profile-icon">👤</div>
+
+        <h2>Welcome to Evergreen!</h2>
+
+        <p id="profileDetails"></p>
+      </div>
+
+      <div id="orderHistory">
+
+        <div class="orders-heading">
+          <h2>My Orders</h2>
+          <span class="order-count" id="orderCount"></span>
+        </div>
+
+        <div id="ordersList">
+          Loading your orders...
+        </div>
+
+      </div>
+
+      <button class="logout-button" id="logoutButton">
+        Logout
+      </button>
+
+    </section>
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+  </main>
+
+  <footer>
+    © 2026 Evergreen. All rights reserved.
+  </footer>
+
+
+<script>
+  const accountForm = document.getElementById("accountForm");
+  const nameField = document.getElementById("nameField");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const message = document.getElementById("message");
+  const authSection = document.getElementById("authSection");
+  const profileSection = document.getElementById("profileSection");
+  const submitButton = document.getElementById("submitButton");
+
+  let isLogin = false;
+
+  function showMessage(text, success = false) {
+    message.textContent = text;
+    message.style.color = success ? "#23733b" : "#c0392b";
+  }
+
+  // SWITCH LOGIN / REGISTER
+
+  function switchMode() {
+    isLogin = !isLogin;
+
+    document.getElementById("formTitle").textContent =
+      isLogin ? "Welcome Back!" : "Create Account";
+
+    document.getElementById("formDescription").textContent =
+      isLogin
+        ? "Login to continue shopping with Evergreen."
+        : "Register to enjoy shopping with Evergreen.";
+
+    nameField.classList.toggle("hidden", isLogin);
+    nameInput.required = !isLogin;
+
+    submitButton.textContent = isLogin ? "Login" : "Register";
+
+    document.getElementById("switchMode").textContent =
+      isLogin
+        ? "New to Evergreen? Create an account"
+        : "Already have an account? Login";
+
+    accountForm.reset();
+    showMessage("");
+  }
+
+  document.getElementById("switchMode")
+    .addEventListener("click", switchMode);
+
+
+  // LOGIN AND REGISTRATION
+
+  accountForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const data = {
+      email: emailInput.value.trim(),
+      password: passwordInput.value
+    };
+
+    if (!isLogin) {
+      data.name = nameInput.value.trim();
+    }
+
+    const endpoint = isLogin ? "login" : "register";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Please wait...";
+
+    try {
+      const response = await fetch(`/api/auth/${endpoint}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        credentials: "same-origin",
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Something went wrong.");
+      }
+
+      showMessage(
+        result.message || "Success! Redirecting...",
+        true
+      );
+
+      window.location.replace("/index.html");
+
+    } catch (error) {
+      showMessage(error.message);
+      submitButton.disabled = false;
+      submitButton.textContent = isLogin ? "Login" : "Register";
+    }
+  });
+
+
+  // PREVENT HTML INJECTION
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
+  }
+
+
+  // FORMAT CURRENCY
+
+  function formatMoney(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN");
+  }
+
+
+  // ORDER STATUS
+
+  function normalizeStatus(status) {
+    const value = String(status || "Placed").toLowerCase();
+
+    if (value.includes("cancel")) return "cancelled";
+    if (value.includes("deliver")) return "delivered";
+    if (value.includes("ship")) return "shipped";
+    if (value.includes("process")) return "processing";
+    if (value.includes("confirm")) return "placed";
+    if (value.includes("pending")) return "placed";
+
+    return "placed";
+  }
+
+  function renderTracking(status) {
+    const current = normalizeStatus(status);
+
+    if (current === "cancelled") {
+      return `
+        <div class="order-tracking">
+          <strong style="color:#a83232;">This order has been cancelled.</strong>
+        </div>
+      `;
+    }
+
+    const stages = [
+      "Placed",
+      "Processing",
+      "Shipped",
+      "Delivered"
+    ];
+
+    const activeIndex = stages.findIndex(
+      stage => stage.toLowerCase() === current
+    );
+
+    const completedIndex = activeIndex < 0 ? 0 : activeIndex;
+
+    return `
+      <div class="order-tracking">
+        <div class="tracking-title">Order Tracking</div>
+
+        <div class="tracking-steps">
+          ${stages.map((stage, index) => `
+            <div class="tracking-step ${index <= completedIndex ? "completed" : ""}">
+              <div class="step-circle"></div>
+              ${stage}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+
+  // LOAD ORDER HISTORY
+
+  async function loadOrderHistory() {
+    const ordersList = document.getElementById("ordersList");
+    const orderCount = document.getElementById("orderCount");
+
+    ordersList.textContent = "Loading your orders...";
+
+    try {
+      const response = await fetch("/api/orders/history", {
+        credentials: "same-origin"
+      });
+
+      if (response.status === 401) {
+        authSection.classList.remove("hidden");
+        profileSection.classList.add("hidden");
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Could not load your order history.");
+      }
+
+      const orders = await response.json();
+
+      if (!Array.isArray(orders) || orders.length === 0) {
+        orderCount.textContent = "0 Orders";
+
+        ordersList.innerHTML = `
+          <div class="empty-orders">
+            <div class="empty-icon">📦</div>
+            <h3>No orders yet</h3>
+            <p>Your orders will appear here after you complete a purchase.</p>
+            <a href="index.html" class="shop-button">Start Shopping</a>
+          </div>
+        `;
+
+        return;
+      }
+
+      orderCount.textContent =
+        orders.length + (orders.length === 1 ? " Order" : " Orders");
+
+      ordersList.innerHTML = orders.map(order => {
+        const date = order.createdAt
+          ? new Date(order.createdAt).toLocaleString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric"
+            })
+          : "Date unavailable";
+
+        const status = String(order.status || "Placed");
+        const normalized = normalizeStatus(status);
+
+        const items = Array.isArray(order.items) ? order.items : [];
+
+        const products = items.map(item => {
+          const product = item.product || {};
+          const name = item.name || product.name || "Product";
+          const image = item.image || product.image || "";
+          const quantity = Number(item.quantity || 1);
+          const price = Number(item.price ?? product.price ?? 0);
+
+          return `
+            <div class="order-product">
+              <img
+                src="${escapeHTML(image || "https://placehold.co/200x200/f2f2f2/333333?text=Product")}"
+                alt="${escapeHTML(name)}"
+                onerror="this.onerror=null;this.src='https://placehold.co/200x200/f2f2f2/333333?text=Product'"
+              >
+
+              <div class="product-info">
+                <h4>${escapeHTML(name)}</h4>
+                <p>Quantity: ${quantity}</p>
+                <p>Price: ${formatMoney(price)}</p>
+              </div>
+
+              <div class="product-line-total">
+                ${formatMoney(price * quantity)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const paymentMethod = String(order.paymentMethod || "COD");
+        const paymentText =
+          paymentMethod.toLowerCase() === "cod" ||
+          paymentMethod.toLowerCase() === "cash on delivery"
+            ? "Cash on Delivery"
+            : paymentMethod;
+
+        const deliveryAddress =
+          order.address ||
+          order.deliveryAddress ||
+          order.shippingAddress ||
+          "";
+
+        const city = order.city || "";
+        const fullAddress = [deliveryAddress, city]
+          .filter(Boolean)
+          .join(", ");
+
+        const badgeClass =
+          normalized === "cancelled" ? "cancelled" : "";
+
+        return `
+          <article class="order-card">
+
+            <div class="order-top">
+              <div>
+                <div class="order-id">
+                  Order ID: ${escapeHTML(order._id || "Unavailable")}
+                </div>
+                <div class="order-date">Placed on ${date}</div>
+              </div>
+
+              <span class="status-badge ${badgeClass}">
+                ${escapeHTML(status)}
+              </span>
+            </div>
+
+            <h3 class="order-section-title">Items Ordered</h3>
+
+            <div class="order-products">
+              ${products || "<p>No product details available.</p>"}
+            </div>
+
+            ${renderTracking(status)}
+
+            <div class="order-info">
+
+              <div class="info-box">
+                <small>PAYMENT METHOD</small>
+                <strong>${escapeHTML(paymentText)}</strong>
+              </div>
+
+              <div class="info-box">
+                <small>DELIVERY ADDRESS</small>
+                <strong>
+                  ${fullAddress
+                    ? escapeHTML(fullAddress)
+                    : "Address not available"}
+                </strong>
+              </div>
+
+            </div>
+
+            <div class="order-total">
+              <span>Order Total</span>
+              <strong>${formatMoney(order.total)}</strong>
+            </div>
+
+          </article>
+        `;
+      }).join("");
+
+    } catch (error) {
+      console.error("Order history error:", error);
+
+      ordersList.innerHTML = `
+        <p style="color:#c0392b; padding:15px;">
+          ${escapeHTML(error.message)}
+        </p>
+      `;
+    }
+  }
+
+
+  // CHECK LOGIN STATUS
+
+  async function checkLogin() {
+    try {
+      const response = await fetch("/api/auth/me", {
+        credentials: "same-origin"
+      });
+
+      if (!response.ok) {
+        authSection.classList.remove("hidden");
+        profileSection.classList.add("hidden");
+        return;
+      }
+
+      const result = await response.json();
+
+      authSection.classList.add("hidden");
+      profileSection.classList.remove("hidden");
+
+      document.getElementById("profileDetails").textContent =
+        `Hello, ${result.user.name}! You are logged in as ${result.user.email}.`;
+
+      await loadOrderHistory();
+
+    } catch (error) {
+      console.error("Login check error:", error);
+      showMessage("Unable to check login status.");
+    }
+  }
+
+
+  // LOGOUT
+
+  document.getElementById("logoutButton")
+    .addEventListener("click", async () => {
+
+      const logoutButton = document.getElementById("logoutButton");
+
+      logoutButton.disabled = true;
+      logoutButton.textContent = "Logging out...";
+
+      try {
+        const response = await fetch("/api/auth/logout", {
+          method: "POST",
+          credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || "Logout failed.");
+        }
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+        alert(error.message);
+        logoutButton.disabled = false;
+        logoutButton.textContent = "Logout";
+      }
+    });
+
+
+  // INITIALIZE PAGE
+
+  checkLogin();
+
+</script>
+
+</body>
+</html>
