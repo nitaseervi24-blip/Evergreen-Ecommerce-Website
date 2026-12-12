@@ -1,7 +1,7 @@
 
 const express = require("express");
 const mongoose = require("mongoose");
-const Order = require("../models/Order");
+const Order = require("../models/order");
 const Product = require("../models/Product");
 const User = require("../models/User");
 
